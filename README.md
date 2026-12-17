@@ -1,6 +1,8 @@
 # Template CentralCart do InfusedCraft
 
-Template da loja CentralCart com o design da página VIP do site (`vip.html` do repositório Infused-Site).
+Template da loja CentralCart (https://infusedcraft.centralcart.ai) com o design da página VIP do site.
+
+- `source/vip.html`: página VIP original do site (no site, `vip.html` agora só redireciona para a loja).
 
 - `template/`: arquivos do template (base SOURCE exportada da CentralCart + design do InfusedCraft).
 - `tools/build_index.py`: gera `template/pages/index.html` a partir do `vip.html` do site.
@@ -33,7 +35,7 @@ Se o produto não existir, aparece o preço antigo e o botão leva para a busca.
 ## Gerar o ZIP para importar
 
 ```bash
-python3 tools/build_index.py ../Infused-Site/vip.html   # só se o vip.html do site mudar
+python3 tools/build_index.py source/vip.html   # só se a página VIP mudar
 cd template && zip -qr ../dist/infused-vip-template.zip . -x '.*'
 ```
 
