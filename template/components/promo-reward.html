@@ -1,0 +1,35 @@
+<div class="flex items-center gap-3">
+  <div class="size-12 shrink-0 rounded-cc border bg-background overflow-hidden flex items-center justify-center">
+    ${
+      product.image
+        ? `<img src="${product.image}" alt="" class="size-full object-cover" />`
+        : `<i data-lucide="package" class="size-5 opacity-70"></i>`
+    }
+  </div>
+
+  <div class="min-w-0 flex-1">
+    <p class="truncate text-sm">${product.name}</p>
+
+    ${
+      !product.discounted
+        ? `<p class="text-xs text-muted-foreground">${product.original}</p>`
+        : product.free
+          ? `<div class="flex items-center gap-2">
+              <span class="text-xs leading-none line-through text-muted-foreground">${product.original}</span>
+              <span class="text-sm font-semibold">Grátis</span>
+            </div>`
+          : `<div class="flex items-center gap-2">
+              <span class="text-xs leading-none line-through text-muted-foreground">${product.original}</span>
+              <span class="h-5 rounded-md text-xs bg-primary/10 px-1 text-primary border border-primary/20 inline-flex gap-1 items-center whitespace-nowrap">
+                <i data-lucide="trending-down" class="size-3.5"></i>
+                <span class="text-xs font-semibold">${product.badge}</span>
+              </span>
+            </div>
+            <p class="text-sm font-semibold">${product.final}</p>`
+    }
+  </div>
+
+  <button type="button" class="btn-primary h-8 px-3 text-xs" data-reward-add="${product.id}" data-reward-quantity="${product.quantity}">
+    Adicionar
+  </button>
+</div>

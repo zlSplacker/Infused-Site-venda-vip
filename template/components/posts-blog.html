@@ -1,0 +1,178 @@
+<% assign is_blog_page = blog_page | default: false %>
+<% assign show_pagination = is_blog_page %>
+
+<% if is_blog_page %>
+  <% assign posts_limit = 12 %>
+<% else %>
+  <% assign posts_limit = 4 %>
+<% endif %>
+
+<% load "posts", page: query.page, limit: posts_limit %>
+
+<% if posts.data and posts.data.size > 0 %>
+<section class="container py-12 relative overflow-hidden">
+  
+  <div class="flex flex-col justify-center items-center mb-8 text-center relative">
+    <% if is_blog_page %>
+      <div class="absolute left-0 top-0">
+        <a href="/" class="inline-flex items-center gap-2 btn-outline">
+          <i data-lucide="arrow-left" class="size-4"></i>
+          Voltar
+        </a>
+      </div>
+    <% endif %>
+
+    <div class="inline-flex w-fit items-center gap-2 px-4 py-2 rounded-cc bg-primary/10 border border-primary/20 mb-4">
+      <i data-lucide="book-open" class="size-4 text-primary"></i>
+      <span class="text-sm font-semibold tracking-wide text-primary">Blog</span>
+    </div>
+    <p class="text-3xl md:text-4xl font-bold leading-tight mb-1">
+      <% if is_blog_page %>Todas as postagens<% else %>Últimas postagens<% endif %>
+    </p>
+    <p class="text-muted-foreground text-base max-w-2xl mx-auto mb-6">
+      <% if is_blog_page %>Explore todas as publicações do nosso blog.<% else %>Fique por dentro das novidades e dicas do nosso blog.<% endif %>
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <% for post in posts.data %>
+      <a href="/post/<%= post.slug %>" class="bg-background/60 backdrop-blur-xl hover:ring-2 border hover:ring-offset-2 hover:ring-offset-background hover:ring-primary rounded-3xl overflow-hidden group transition-all duration-300 flex flex-col h-full cursor-pointer">
+        <div class="relative overflow-hidden">
+          <% assign default_image = '/public/assets/templates/ECLIPSE/no-image.png' | cdn %>
+          <img
+            src="<%= post.image | default: default_image %>"
+            alt="<%= post.title %>"
+            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+          >
+          <div class="absolute top-3 left-3 bg-black/50 backdrop-blur-sm rounded-full p-2">
+            <i data-lucide="book-open" class="size-4 text-white"></i>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        </div>
+        
+        <div class="p-6 flex bg-foreground/[.01] flex-col flex-grow">
+          <p class="text-muted-foreground text-xs mb-2">Postagem — <%= post.published_at %></p>
+          <h3 class="text-white font-semibold text-lg mb-3 leading-tight line-clamp-2">
+            <%= post.title %>
+          </h3>
+          <p class="text-muted-foreground text-sm mb-4 leading-relaxed flex-grow line-clamp-2">
+            <%= post.excerpt %>
+          </p>
+          <div class="btn-primary glass">
+            <i data-lucide="external-link" class="size-4"></i>
+            Ler mais
+          </div>
+        </div>
+      </a>
+    <% endfor %>
+  </div>
+
+  <% if is_blog_page %>
+    <% assign meta = posts.meta %>
+    
+    <% if meta and meta.last_page and meta.last_page > 1 %>
+      <% assign current_page = meta.current_page %>
+      <% assign last_page = meta.last_page %>
+      <% assign startPage = current_page | minus: 2 %>
+      <% if startPage < 1 %><% assign startPage = 1 %><% endif %>
+      <% assign endPage = current_page | plus: 2 %>
+      <% if endPage > last_page %><% assign endPage = last_page %><% endif %>
+
+      <section class="container py-8">
+        <nav class="flex items-center justify-center gap-2" aria-label="Paginação">
+          <% if current_page > 1 %>
+            <a href="?page=<%= current_page | minus: 1 %>" rel="prev" aria-label="Página anterior" class="btn-outline h-10 px-4 flex items-center justify-center gap-2 hover:bg-primary/10 hover:border-primary/30 transition-all">
+              <i data-lucide="chevron-left" class="size-4"></i>
+              Anterior
+            </a>
+          <% endif %>
+
+          <% if startPage > 1 %>
+            <a href="?page=1" class="btn-outline h-10 w-10 flex items-center justify-center text-sm hover:bg-primary/10 hover:border-primary/30 transition-all">1</a>
+            <% if startPage > 2 %>
+              <span class="text-muted-foreground text-sm px-2" aria-hidden="true">...</span>
+            <% endif %>
+          <% endif %>
+
+          <% for i in (startPage..endPage) %>
+            <% if i == current_page %>
+              <span class="btn-primary h-10 w-10 flex items-center justify-center text-sm" aria-current="page"><%= i %></span>
+            <% else %>
+              <a href="?page=<%= i %>" class="btn-outline h-10 w-10 flex items-center justify-center text-sm hover:bg-primary/10 hover:border-primary/30 transition-all"><%= i %></a>
+            <% endif %>
+          <% endfor %>
+
+          <% if endPage < last_page %>
+            <% if endPage < last_page | minus: 1 %>
+              <span class="text-muted-foreground text-sm px-2" aria-hidden="true">...</span>
+            <% endif %>
+            <a href="?page=<%= last_page %>" class="btn-outline h-10 w-10 flex items-center justify-center text-sm hover:bg-primary/10 hover:border-primary/30 transition-all"><%= last_page %></a>
+          <% endif %>
+
+          <% if current_page < last_page %>
+            <a href="?page=<%= current_page | plus: 1 %>" rel="next" aria-label="Próxima página" class="btn-outline h-10 px-4 flex items-center justify-center gap-2 hover:bg-primary/10 hover:border-primary/30 transition-all">
+              Próxima
+              <i data-lucide="chevron-right" class="size-4"></i>
+            </a>
+          <% endif %>
+        </nav>
+
+        <div class="text-center mt-6">
+          <p class="text-sm text-muted-foreground">
+            Página <span class="font-semibold text-primary"><%= current_page %></span> de <span class="font-semibold"><%= last_page %></span>
+            <span class="mx-2">•</span>
+            <span class="font-semibold"><%= meta.total %></span> post<% if meta.total != 1 %>s<% endif %> no total
+          </p>
+        </div>
+      </section>
+    <% endif %>
+  <% else %>
+    <div class="bg-muted backdrop-blur-xl border rounded-3xl p-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="size-12 rounded-full bg-primary flex items-center justify-center hidden sm:flex">
+            <i data-lucide="book-open" class="size-6 text-background"></i>
+          </div>
+          <h3 class="text-foreground font-bold text-xl text-center sm:text-left">
+            <%= store.name %> blog
+          </h3>
+        </div>
+        <div class="flex-shrink-0">
+          <a class="btn-primary glass" href="/blog">
+            <i data-lucide="external-link" class="size-4"></i>
+            Visitar blog
+          </a>
+        </div>
+      </div>
+    </div>
+  <% endif %>
+
+</section>
+<% else %>
+  <% if is_blog_page %>
+  <section class="container py-12 relative overflow-hidden">
+
+    <div class="max-w-2xl mx-auto text-center py-20">
+      <div class="mb-8">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
+          <i data-lucide="alert-circle" class="size-4 text-primary"></i>
+          <span class="text-sm font-semibold text-primary">Nenhuma postagem encontrada</span>
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+          Nenhuma postagem encontrada
+        </h1>
+        
+        <p class="text-muted-foreground text-lg mb-8 max-w-lg mx-auto">
+          Ainda não há publicações no blog.
+        </p>
+        
+        <a href="/" class="btn-primary glass w-fit mx-auto">
+          <i data-lucide="arrow-left" class="size-4"></i>
+          Voltar ao início
+        </a>
+      </div>
+    </div>
+  </section>
+  <% endif %>
+<% endif %>

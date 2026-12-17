@@ -1,0 +1,102 @@
+<% load "widget", type: "connection_board" %>
+
+<% if widget.connection_board and widget.connection_board.address %>
+  <% assign cc_address = widget.connection_board.address %>
+  <% assign cc_store_type = store.type %>
+  <% assign cc_clipboard_types = 'MINECRAFT, GTA-SA, HYTALE' | split: ', ' %>
+  <% assign cc_is_clipboard = cc_clipboard_types contains cc_store_type %>
+
+  <% assign cc_icon = 'globe' %>
+  <% if cc_store_type == 'MINECRAFT' or cc_store_type == 'HYTALE' %><% assign cc_icon = 'sword' %><% endif %>
+  <% if cc_store_type == 'FIVEM' or cc_store_type == 'REDM' %><% assign cc_icon = 'gamepad-2' %><% endif %>
+
+  <section class="container py-12">
+    <div class="relative overflow-hidden p-6 sm:p-8 rounded-3xl bg-muted backdrop-blur-xl border hover:border-foreground/15 transition-all duration-300">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none"></div>
+
+      <div class="relative flex flex-col sm:flex-row sm:items-center gap-6">
+        <div class="shrink-0 w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
+          <i data-lucide="<%= cc_icon %>" class="size-7 text-primary"></i>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <h3 class="text-xl font-bold">Conecte-se ao servidor</h3>
+          <p class="text-muted-foreground text-sm mt-1">
+            <% if cc_is_clipboard %>
+              Copie o endereço abaixo e entre no jogo agora mesmo.
+            <% else %>
+              Clique em conectar e o seu cliente abrirá direto no servidor.
+            <% endif %>
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-4">
+            <div class="flex-1 flex items-center gap-2 bg-foreground/5 rounded-cc px-4 h-11 min-w-0 border border-foreground/10">
+              <i data-lucide="terminal" class="size-4 text-muted-foreground shrink-0"></i>
+              <span class="text-sm font-mono text-foreground truncate select-all"><%= cc_address %></span>
+            </div>
+
+            <button
+              type="button"
+              class="cb-cta btn-primary glass h-11 px-6 shrink-0"
+              data-cc-address="<%= cc_address %>"
+              data-cc-store-type="<%= cc_store_type %>"
+              data-cc-clipboard="<% if cc_is_clipboard %>1<% else %>0<% endif %>"
+            >
+              <i data-lucide="<% if cc_is_clipboard %>copy<% else %>plug-zap<% endif %>" class="size-4"></i>
+              <span class="cb-cta__label">
+                <% if cc_is_clipboard %>Copiar IP<% else %>Conectar<% endif %>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const button = document.querySelector('.cb-cta');
+      if (!button) return;
+
+      const label = button.querySelector('.cb-cta__label');
+      const address = button.getAttribute('data-cc-address') || '';
+      const storeType = button.getAttribute('data-cc-store-type') || '';
+      const isClipboard = button.getAttribute('data-cc-clipboard') === '1';
+      const original = label ? label.textContent : '';
+
+      function notify(message, type) {
+        if (typeof toast !== 'undefined') {
+          (type === 'error' ? toast.error : toast.success)(message);
+        } else if (typeof callNotification === 'function') {
+          callNotification(message, type === 'error' ? 'error' : 'success');
+        }
+      }
+
+      function flash(text) {
+        if (label) label.textContent = text;
+        button.disabled = true;
+        setTimeout(function () {
+          if (label) label.textContent = original;
+          button.disabled = false;
+        }, 2000);
+      }
+
+      button.addEventListener('click', function () {
+        if (!address) return;
+
+        if (isClipboard) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(address).then(function () {
+              notify('Endereço copiado!', 'success');
+              flash('Copiado!');
+            }).catch(function () { notify('Não foi possível copiar.', 'error'); });
+          }
+          return;
+        }
+
+        flash('Abrindo...');
+        window.location.href = storeType.toLowerCase() + '://connect/' + address;
+      });
+    })();
+  </script>
+<% endif %>

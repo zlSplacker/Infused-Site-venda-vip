@@ -1,0 +1,394 @@
+<% layout "layouts/layout", scripts: '/scripts/package.js', page_title: package.name %>
+
+<script id="__centralcart_package_variations" type="application/json"><%= package.variations | json %></script>
+
+<% centralcart
+  assign display_package = package
+
+  if package.is_variation_parent and package.variations.size > 0
+    assign selected_variation = package.variations | where: "slug", query.variation | first
+    if selected_variation == null
+      assign selected_variation = package.variations | where: "id", query.variation | first
+    endif
+    assign first_variation = package.variations | first
+    assign display_package = selected_variation | default: first_variation
+  endif
+centralcart %>
+
+<script id="__centralcart_package_fields" type="application/json"><%= display_package.fields | json %></script>
+
+<% load "package_feedbacks", package_id: package.id, limit: 100 %>
+<% assign has_reviews = feedback_settings and feedback_settings.active and package_feedback_summary and package_feedback_summary.total > 0 %>
+<% if has_reviews %><% assign summary = package_feedback_summary %><% endif %>
+
+<% capture content %>
+  <div id="custom-fields" class="w-full flex flex-col">
+    <div id="custom-fields-fields" class="space-y-4"></div>
+    <button 
+      id="custom-fields-confirm" 
+      class="btn-primary h-10 w-full mt-6"
+    >
+      Confirmar
+    </button>
+  </div>
+<% endcapture %>
+
+<% render 'components/dialog', id: 'custom-fields', title: display_package.name, content: content %>
+
+<div class="py-12 package-wrapper" data-package-id="<%= display_package.id %>" data-is-variation-parent="<%= package.is_variation_parent %>">
+  <div class="container">
+    <div class="grid grid-cols-1 md:grid-cols-[0.7fr_1fr] gap-4">
+      <div class="space-y-4 min-w-0">
+        <div class="border bg-muted backdrop-blur-sm h-fit rounded-cc p-4 flex-1">
+          <div class="space-y-4">
+            <% assign no_image = 'public/assets/templates/KOPY/no-image.png' | cdn %>
+            <% if display_package.images.size > 1 %>
+              <div
+                id="package-gallery"
+                class="relative group min-w-0"
+                data-fixed-aspect="<% if config.fixed_aspect_ratio == true %>1<% endif %>"
+                data-fallback-src="<%= no_image %>"
+              >
+                <div
+                  id="package-gallery-slider"
+                  class="keen-slider rounded-md overflow-hidden bg-muted
+                  <% if config.fixed_aspect_ratio == true %>aspect-video<% endif %>"
+                >
+                  <% for image in display_package.images %>
+                    <div class="keen-slider__slide">
+                      <img
+                        <% if forloop.first %>id="package-image"<% endif %>
+                        alt="<%= display_package.name %>"
+                        class="w-full object-cover object-center <% if config.fixed_aspect_ratio == true %>h-full<% else %>h-auto<% endif %>"
+                        src="<%= image %>"
+                      >
+                    </div>
+                  <% endfor %>
+                </div>
+
+                <button
+                  type="button"
+                  data-gallery-prev
+                  aria-label="Imagem anterior"
+                  class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 size-9 grid place-items-center rounded-full border bg-background/80 shadow-sm backdrop-blur transition hover:bg-background"
+                >
+                  <i data-lucide="chevron-left" class="size-5"></i>
+                </button>
+                <button
+                  type="button"
+                  data-gallery-next
+                  aria-label="Próxima imagem"
+                  class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 size-9 grid place-items-center rounded-full border bg-background/80 shadow-sm backdrop-blur transition hover:bg-background"
+                >
+                  <i data-lucide="chevron-right" class="size-5"></i>
+                </button>
+
+                <div id="package-gallery-thumbs" class="mt-3 flex gap-2 overflow-x-auto scrollbar-hide"></div>
+              </div>
+            <% else %>
+              <img
+                id="package-image"
+                alt="<%= display_package.name %>"
+                class="<% if config.fixed_aspect_ratio == true %>aspect-video<% endif %> rounded-md w-full overflow-hidden object-cover object-center"
+                src="<% if display_package.image %><%= display_package.image %><% else %><%= no_image %><% endif %>"
+                data-fallback-src="<%= no_image %>"
+              >
+            <% endif %>
+            <div class="space-y-2">
+              <h3 id="package-name" title="<%= display_package.name %>" class="text-xl font-semibold line-clamp-2"><%= display_package.name %></h3>
+
+              <div 
+                id="package-percent-discount-container" 
+                class="<% if display_package.pricing.compare_at %>flex<% else %>hidden<% endif %> gap-2 items-center mb-4"
+              >
+                <p id="package-compare-at" class="text-base leading-none line-through text-muted-foreground">
+                  <%= display_package.pricing.compare_at | format_price %>
+                </p>
+
+                <div class="h-5 rounded-md text-xs bg-primary/10 px-1 text-primary border border-primary/20 inline-flex gap-1 items-center">
+                  <i data-lucide="trending-down" class="size-3.5 sm:size-4"></i>
+                  <span class="text-xs font-semibold">
+                    <span class="sm:sr-only">-</span>
+                    <span id="package-percent-discount">
+                      <%= display_package.pricing.percent_discount | abs | round %>
+                    </span>
+                    % OFF
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <h4 id="package-price" class="text-2xl font-bold leading-6 text-primary">
+                    <%= display_package.pricing.price | format_price %> 
+                  </h4>
+  
+                  <% assign pix_gateway = gateways | where: "name", "PIX" | first %>
+                  <% if pix_gateway %>
+                    <p class="text-xs sm:text-sm text-muted-foreground">À vista no Pix</p>
+                  <% endif %>
+
+                  <% assign cashback_variation = package.variations | map: 'cashback' | compact | first %>
+                  <% if display_package.cashback or cashback_variation %>
+                    <div
+                      id="package-cashback"
+                      class="mt-3 flex items-center gap-2.5 rounded-cc border border-primary/20 bg-primary/10 p-2.5"
+                      <% if display_package.cashback == null %>style="display: none"<% endif %>
+                    >
+                      <span class="flex size-8 shrink-0 items-center justify-center rounded-cc bg-primary/15 text-primary">
+                        <i data-lucide="wallet" class="size-4"></i>
+                      </span>
+
+                      <span class="text-sm leading-tight">
+                        Ganhe
+                        <span id="package-cashback-value" class="font-semibold text-primary">
+                          <%= display_package.cashback.value | format_price %>
+                        </span>
+                        em crédito nesta compra
+                        <span class="block text-xs text-muted-foreground">
+                          <span id="package-cashback-percent"><%= display_package.cashback.percent %></span>% de volta para usar na próxima
+                        </span>
+                      </span>
+                    </div>
+                  <% endif %>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <% if config.show_sales == true %>
+                    <p id="package-sales" class="inline-flex items-center px-2.5 py-0.5 text-xs bg-white/10 font-medium rounded-[4px]">
+                      <%= package.sales %> venda<% if package.sales > 1 %>s<% endif %>
+                    </p>
+                  <% endif %>
+                  
+                  <p id="package-stock" class="inline-flex items-center px-2.5 py-0.5 text-xs bg-white/10 font-medium rounded-[4px]">
+                    <%= display_package.stock.quantity | default: '100+' %> em estoque
+                  </p>
+
+                  <% if package.is_auto_delivery %>
+                    <p class="inline-flex items-center px-2.5 py-0.5 text-xs bg-primary font-medium rounded-[4px]">
+                      <i data-lucide="zap" class="w-4 h-4 mr-1"></i> Entrega automática
+                    </p>
+                  <% endif %>
+                </div>
+              </div>
+              <% render 'components/variations-list', package: package %>
+            </div>
+            <% assign restock_mode = false %>
+            <% if restock_notice and display_package.stock.available == false %>
+              <% assign restock_mode = true %>
+            <% endif %>
+            <div class="w-full flex flex-col gap-2 rounded-cc p-3 border">
+              <button
+                id="purchase-button"
+                class="btn-primary h-10 w-full whitespace-nowrap<% if restock_mode %> hidden<% endif %>"
+                onclick="cartAdd(true)"
+                <% if display_package.stock.available == false %>disabled<% endif %>
+              >
+                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                Comprar agora
+              </button>
+
+              <button
+                id="add-to-cart-button"
+                class="btn-outline h-10 w-full whitespace-nowrap<% if restock_mode %> hidden<% endif %>"
+                onclick="cartAdd()"
+                <% if display_package.stock.available == false %>disabled<% endif %>
+              >
+                <i data-lucide="plus" class="w-5 h-5"></i>
+                Adicionar ao carrinho
+              </button>
+
+              <% if restock_notice %>
+                <button
+                  type="button"
+                  id="restock-button"
+                  class="btn-primary h-10 w-full whitespace-nowrap<% unless restock_mode %> hidden<% endunless %>"
+                  data-package-id="<%= display_package.id %>"
+                  onclick="openRestockNotice(this.dataset.packageId)"
+                >
+                  <i data-lucide="bell" class="w-5 h-5"></i>
+                  Avise-me quando voltar
+                </button>
+              <% endif %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4 order-2 sm:order-1 w-full">
+        <div class="border bg-muted backdrop-blur-sm p-4 rounded-cc">
+          <% if has_reviews %>
+            <div class="flex items-center gap-2 mb-4 border-b pb-3" data-package-tabs>
+              <button type="button" data-package-tab="description" class="inline-flex items-center gap-1.5 rounded-cc border border-primary/20 bg-primary/10 px-3 h-8 text-sm font-semibold text-primary transition-colors">
+                <i data-lucide="file-text" class="size-4"></i>
+                Descrição
+              </button>
+              <button type="button" data-package-tab="reviews" class="inline-flex items-center gap-1.5 rounded-cc border border-transparent px-3 h-8 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">
+                <i data-lucide="star" class="size-4"></i>
+                Avaliações
+                <span class="ml-0.5 inline-flex items-center justify-center rounded-full bg-white/10 px-1.5 text-xs"><%= summary.total %></span>
+              </button>
+            </div>
+          <% else %>
+            <h4 class="text-lg font-semibold leading-5 mb-4">Descrição</h4>
+          <% endif %>
+
+          <div data-package-panel="description">
+            <div id="package-description" class="centralcart-content">
+              <%= display_package.description %>
+            </div>
+          </div>
+
+          <% if has_reviews %>
+            <div data-package-panel="reviews" class="hidden">
+              <div class="flex items-center gap-4 mb-5">
+                <span class="text-4xl font-bold leading-none text-primary"><%= summary.average_label %></span>
+                <div>
+                  <div class="flex items-center gap-0.5">
+                    <% for i in (1..5) %>
+                      <i data-lucide="star" class="size-4 <% if i <= summary.average_rounded %>text-primary fill-primary<% else %>text-muted-foreground/30<% endif %>"></i>
+                    <% endfor %>
+                  </div>
+                  <span class="text-xs text-muted-foreground">
+                    <%= summary.total %> avaliaç<% if summary.total == 1 %>ão<% else %>ões<% endif %>
+                  </span>
+                </div>
+              </div>
+
+              <div class="max-h-[460px] overflow-y-auto pr-2 custom-scrollbar" data-reviews-scroll>
+                <div class="divide-y divide-border">
+                  <% for feedback in package_feedbacks %>
+                    <div class="py-4 first:pt-0" data-review-item>
+                      <% render 'components/feedback-review', feedback: feedback %>
+                    </div>
+                  <% endfor %>
+                </div>
+                <div class="h-px w-full" data-reviews-sentinel></div>
+              </div>
+            </div>
+          <% endif %>
+        </div>
+
+        <% if promos and promos.size > 0 %>
+          <div class="space-y-2">
+            <% for promo in promos %>
+              <% render 'components/promo-product', promo: promo %>
+            <% endfor %>
+          </div>
+        <% endif %>
+      </div>
+    </div>
+
+    <% render 'components/features' %>
+    
+  </div>
+
+  <div 
+    class="package-list" 
+    data-category-id="<%= package.category_id %>"
+    data-current-package="<%= package.parent_id | default: package.id %>"
+  >
+  </div>
+</div>
+
+<script>
+  (function () {
+    const container = document.getElementById('custom-fields-fields');
+
+    function render(fields) {
+      if (!container) return;
+
+      if (!Array.isArray(fields) || fields.length === 0) {
+        container.innerHTML = '<p class="text-sm text-muted-foreground">Nenhum campo adicional necessário.</p>';
+        return;
+      }
+
+      const html = fields
+        .map((field) => `<% render 'components/custom-field' %>`)
+        .join('');
+
+      container.innerHTML = html;
+
+      window.CustomFields.afterRender(container);
+    }
+
+    window.CustomFields = Object.assign(window.CustomFields || {}, { render });
+  })();
+</script>
+
+<script>
+  (function () {
+    const tabs = document.querySelector('[data-package-tabs]');
+    if (!tabs) return;
+
+    const card = tabs.parentElement;
+    const buttons = Array.from(tabs.querySelectorAll('[data-package-tab]'));
+    const panels = {
+      description: card.querySelector('[data-package-panel="description"]'),
+      reviews: card.querySelector('[data-package-panel="reviews"]'),
+    };
+
+    function setActive(button, active) {
+      button.classList.toggle('bg-primary/10', active);
+      button.classList.toggle('text-primary', active);
+      button.classList.toggle('border-primary/20', active);
+      button.classList.toggle('text-muted-foreground', !active);
+      button.classList.toggle('border-transparent', !active);
+    }
+
+    function initReviewsReveal(panel) {
+      if (!panel || panel.dataset.revealInit) return;
+
+      const scroll = panel.querySelector('[data-reviews-scroll]');
+      const sentinel = panel.querySelector('[data-reviews-sentinel]');
+      const items = Array.from(panel.querySelectorAll('[data-review-item]'));
+      if (!scroll || items.length === 0) return;
+
+      panel.dataset.revealInit = '1';
+
+      const BATCH = 10;
+      let shown = BATCH;
+
+      function apply() {
+        items.forEach((item, index) => {
+          item.style.display = index < shown ? '' : 'none';
+        });
+        const hasMore = shown < items.length;
+        if (sentinel) sentinel.style.display = hasMore ? '' : 'none';
+        return hasMore;
+      }
+
+      const hasMore = apply();
+      if (!sentinel || !hasMore) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          if (shown >= items.length) {
+            observer.unobserve(sentinel);
+            return;
+          }
+          shown = Math.min(shown + BATCH, items.length);
+          const more = apply();
+          observer.unobserve(sentinel);
+          if (more) observer.observe(sentinel);
+        },
+        { root: scroll, rootMargin: '0px 0px 80px 0px', threshold: 0 }
+      );
+
+      observer.observe(sentinel);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = button.dataset.packageTab;
+        buttons.forEach((b) => setActive(b, b === button));
+        Object.entries(panels).forEach(([key, panel]) => {
+          if (panel) panel.classList.toggle('hidden', key !== target);
+        });
+        if (target === 'reviews') initReviewsReveal(panels.reviews);
+        if (window.lucide) window.lucide.createIcons();
+      });
+    });
+  })();
+</script>

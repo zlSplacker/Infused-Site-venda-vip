@@ -1,0 +1,27 @@
+<% if restock_notice %>
+  <% capture restock_content %>
+    <form id="restock-notice-form" class="space-y-4 -mt-2" onsubmit="submitRestockNotice(event)">
+      <p class="text-sm text-muted-foreground">
+        Informe seu e-mail e te avisamos assim que este produto estiver disponível novamente.
+      </p>
+
+      <div>
+        <label for="restock-notice-email" class="block text-sm font-medium text-foreground mb-2">Seu e-mail</label>
+        <input
+          type="email"
+          id="restock-notice-email"
+          name="email"
+          required
+          class="h-10 w-full bg-muted"
+          placeholder="seu@email.com"
+          value="<%= user.email | escape %>"
+        />
+      </div>
+
+      <button type="submit" class="btn-primary h-10 w-full">Quero ser avisado</button>
+      <input type="hidden" name="package_id" value="" />
+    </form>
+  <% endcapture %>
+
+  <% render 'components/dialog', id: 'restock-notice', title: 'Avise-me quando voltar', content: restock_content %>
+<% endif %>

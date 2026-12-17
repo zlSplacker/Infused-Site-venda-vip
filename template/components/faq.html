@@ -1,0 +1,42 @@
+<% if faq %>
+  <section class="container py-16 relative overflow-hidden">
+    <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-cc bg-primary/10 border border-primary/20 mb-6">
+        <i data-lucide="help-circle" class="size-4 text-primary"></i>
+        <span class="text-sm font-semibold tracking-wide text-primary">FAQ</span>
+      </div>
+      
+      <h2 class="text-3xl md:text-4xl font-bold leading-tight mb-1">
+        Perguntas frequentes
+      </h2>
+      
+      <p class="text-muted-foreground text-base max-w-2xl mx-auto">
+        Veja as perguntas mais comuns e suas respostas
+      </p>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-2">
+      <% for item in faq %>
+        <% unless item == "" %>
+          <% assign question = item.question %>
+          <% assign answer = item.answer %>
+          
+          <details class="faq-item group rounded-3xl bg-muted backdrop-blur-xl border hover:border-foreground/15 transition-all duration-300 overflow-hidden">
+            <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+              <h3 class="text-lg font-semibold pr-4"><%= question %></h3>
+              <i data-lucide="chevron-down" class="size-5 flex-shrink-0 transition-transform duration-300 group-open:rotate-180"></i>
+            </summary>
+            
+            <div class="faq-content">
+              <div class="px-6 pb-6 pt-0">
+                <div class="pt-4 border-t">
+                  <p class="text-muted-foreground leading-relaxed"><%= answer %></p>
+                </div>
+              </div>
+            </div>
+          </details>
+        <% endunless %>
+      <% endfor %>
+    </div>
+  </section>
+<% endif %>

@@ -1,0 +1,46 @@
+<div class="space-y-3 rounded-cc border bg-white/[1%] p-3 backdrop-blur-sm">
+  <button
+    type="button"
+    class="flex w-full items-center gap-3 text-left"
+    data-progress-toggle="${entry.id}"
+  >
+    <span class="min-w-0 flex-1">
+      <span class="block truncate text-sm font-medium">${entry.name}</span>
+
+      <span class="block truncate text-xs text-muted-foreground">
+        ${
+          entry.current.done
+            ? `Você recebeu <span class="font-bold text-primary">${entry.current.label}</span>`
+            : `Faltam <span class="font-bold text-primary">${entry.current.missing}</span> para ganhar <span class="font-bold text-primary">${entry.current.label}</span>`
+        }
+      </span>
+    </span>
+
+    <i data-lucide="gift" class="size-5 shrink-0 text-primary"></i>
+  </button>
+
+  <div class="space-y-1.5">
+    <div class="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+      <div class="h-full rounded-full bg-primary transition-all" style="width: ${entry.percent}%"></div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 text-xs">
+      <span class="text-muted-foreground">${entry.progress}</span>
+      ${
+        entry.reached
+          ? `<span class="font-medium text-primary">${entry.level}</span>`
+          : ''
+      }
+    </div>
+  </div>
+
+  <div class="space-y-1.5 ${entry.collapsed ? 'hidden' : ''}">
+    ${entry.levels.map((level) => `<% render 'components/promo-level' %>`).join('')}
+  </div>
+
+  ${
+    entry.completed && !entry.collapsed
+      ? `<p class="text-xs text-primary">Você atingiu o maior nível!</p>`
+      : ''
+  }
+</div>

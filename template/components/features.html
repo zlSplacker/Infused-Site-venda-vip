@@ -1,0 +1,30 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
+  <div class="group p-4 bg-muted backdrop-blur-sm border rounded-cc flex flex-col items-center text-center glass-secondary transition-all duration-300">
+    <i data-lucide="package-check" class="relative z-10 text-secondary w-10 h-10 p-2 bg-secondary/20 group-hover:ring-2 group-hover:ring-offset-2 group-hover:ring-offset-background group-hover:ring-secondary rounded-full mb-3 transition-all duration-300"></i>
+    <p class="relative z-10 font-medium mb-2">Entrega imediata</p>
+    <p class="relative z-10 text-sm text-muted-foreground">
+      Receba o seu pacote imediatamente após o pagamento.
+    </p>
+  </div>
+
+  <div class="group p-4 bg-muted backdrop-blur-sm border rounded-cc flex flex-col items-center text-center glass-secondary transition-all duration-300">
+    <i data-lucide="shield-check" class="relative z-10 text-secondary w-10 h-10 p-2 bg-secondary/20 group-hover:ring-2 group-hover:ring-offset-2 group-hover:ring-offset-background group-hover:ring-secondary rounded-full mb-3 transition-all duration-300"></i>
+    <p class="relative z-10 font-medium mb-2">Segurança total</p>
+    <p class="relative z-10 text-sm text-muted-foreground">
+      Seus dados são criptografados de ponta-à-ponta durante todo o processo.
+    </p>
+  </div>
+
+  <div class="group p-4 bg-muted backdrop-blur-sm border rounded-cc flex flex-col items-center text-center glass-secondary transition-all duration-300">
+    <i data-lucide="credit-card" class="relative z-10 text-secondary w-10 h-10 p-2 bg-secondary/20 group-hover:ring-2 group-hover:ring-offset-2 group-hover:ring-offset-background group-hover:ring-secondary rounded-full mb-3 transition-all duration-300"></i>
+    <p class="relative z-10 font-medium mb-2">Formas de pagamento</p>
+    <p class="relative z-10 text-sm text-muted-foreground mb-3">
+      Aceitamos os meios de pagamentos mais populares!
+    </p>
+    <div class="relative z-10 flex gap-3 bg-muted py-2 px-3 rounded-cc border border-white/10">
+      <% for gateway in gateways %>
+        <img src="<%= '/public/gateway-icons/icon-' | cdn %><%= gateway.name | downcase %>.svg" class="w-6 h-6" />
+      <% endfor %>
+    </div>
+  </div>
+</div>

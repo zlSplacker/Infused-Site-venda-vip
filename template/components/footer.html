@@ -1,0 +1,33 @@
+<footer style="margin-top: 48px; border-top: 3px solid #1e1140; padding: 28px 24px; background: rgba(13, 8, 32, 0.85);">
+  <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; font-size: 13px; line-height: 18px; font-weight: 600; color: #c4b2e6;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+      <span>© <%= "now" | date: "%Y" %> InfusedCraft · <a href="mailto:contato@infusedcraft.com.br" style="font-weight: 800; color: #e3a6ff;">contato@infusedcraft.com.br</a></span>
+      <span>Não é um produto oficial do Minecraft. Sem vínculo com a Mojang ou a Microsoft.</span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; border-top: 2px solid #1e1140;">
+      <nav style="display: flex; flex-wrap: wrap; gap: 16px; font-weight: 800; letter-spacing: 0.04em;">
+        <a href="https://infusedcraft.com.br/index.html" style="color: #e3a6ff;">SITE</a>
+        <a href="https://infusedcraft.com.br/regras.html" style="color: #e3a6ff;">REGRAS</a>
+        <a href="/terms" style="color: #e3a6ff;">TERMOS DE SERVIÇO</a>
+      </nav>
+
+      <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px;">
+        <% if store.business.cnpj %><span>CNPJ: <strong><%= store.business.cnpj %></strong></span><% endif %>
+        <% case store.type %>
+            <% when 'FIVEM', 'GTA-SA' %><% assign cc_segment_path = 'fivem' %><% assign cc_segment_label = 'FiveM' %>
+            <% when 'MINECRAFT' %><% assign cc_segment_path = 'minecraft' %><% assign cc_segment_label = 'Minecraft' %>
+            <% when 'REDM' %><% assign cc_segment_path = 'redm' %><% assign cc_segment_label = 'RedM' %>
+            <% when 'HYTALE' %><% assign cc_segment_path = 'hytale' %><% assign cc_segment_label = 'Hytale' %>
+            <% else %><% assign cc_segment_path = 'produto-digital' %><% assign cc_segment_label = 'produtos digitais' %>
+          <% endcase %>
+          <p class="flex items-center justify-center md:justify-start text-xs gap-1.5">
+            Desenvolvido com 
+            <a href="https://centralcart.com/<%= cc_segment_path %>" target="_blank" title="CentralCart, plataforma de loja para <%= cc_segment_label %>" class="text-primary inline-flex">
+              <img class="h-4" src="<%= 'public/assets/templates/KOPY/centralcart-logo-white.png' | cdn %>" alt="CentralCart, plataforma de loja para <%= cc_segment_label %>" />
+            </a>
+          </p>
+      </div>
+    </div>
+  </div>
+</footer>

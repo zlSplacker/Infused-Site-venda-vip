@@ -1,0 +1,7 @@
+<div class="space-y-2 rounded-cc border bg-white/[1%] p-3 backdrop-blur-sm">
+  <p class="text-sm font-semibold text-primary">${offer.name}</p>
+
+  <div class="custom-scrollbar max-h-64 space-y-2 overflow-y-auto pr-3">
+    ${offer.products.map((product) => `<% render 'components/promo-reward' %>`).join('')}
+  </div>
+</div>

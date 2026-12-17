@@ -1,0 +1,15 @@
+<div class="p-4 bg-muted backdrop-blur-sm border rounded-cc">
+  <div class="flex gap-1.5">
+    <i data-lucide="gift" class="text-primary"></i>
+    <p class="font-medium"><%= promo.name %></p>
+  </div>
+
+  <div class="mt-2 flex flex-wrap items-center gap-1">
+    <% for badge in promo.badges %>
+      <span class="inline-flex h-5 items-center gap-1 whitespace-nowrap rounded border border-foreground/10 bg-foreground/[6%] px-1.5 text-[11px] text-muted-foreground">
+        <span><%= badge.label %></span>
+        <% if badge.value %><span class="font-semibold text-primary"><%= badge.value %></span><% endif %>
+      </span>
+    <% endfor %>
+  </div>
+</div>

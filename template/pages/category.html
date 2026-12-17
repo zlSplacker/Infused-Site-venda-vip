@@ -1,0 +1,93 @@
+<% layout "layouts/layout", page_title: category.name %>
+
+<% assign page_size = 24 %>
+<% load "packages", category_id: category.id, limit: page_size, shallow: true %>
+<% load "widget", type: "month_goal" %>
+
+<% assign sub_categories = category.sub_categories | where_exp: "sub_category", "sub_category.id != category.id" %>
+
+<% assign has_subs = false %>
+<% for sub_category in sub_categories %>
+  <% if sub_category.packages_count > 0 %>
+    <% assign has_subs = true %>
+  <% endif %>
+<% endfor %>
+
+<% assign highlight_ids = '|' %>
+<% for group in config.highlight_groups %>
+  <% assign group_ids = group.packages | join: '|' %>
+  <% assign highlight_ids = highlight_ids | append: group_ids | append: '|' %>
+<% endfor %>
+
+<div class="container py-12">
+  <div class="flex flex-col gap-4">
+    <div class="flex items-center gap-4">
+      <a href="/" class="w-9 h-9 flex items-center justify-center rounded-lg border bg-background hover:bg-primary/30 hover:border-primary transition">
+        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      </a>
+      <h3 class="text-2xl font-bold"><%= category.name %></h3>
+    </div>
+  </div>
+
+  <% if packages.data.size > 0 %>
+    <div
+      class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 mt-4 sm:mt-8"
+      data-infinite-list
+      data-category-id="<%= category.id %>"
+      data-page-size="<%= page_size %>"
+      data-next-page="2"
+      data-last-page="<%= packages.meta.last_page %>"
+    >
+      <% for package in packages.data %>
+        <% centralcart
+          assign index = forloop.index0
+          assign delay = index | modulo: 4 | times: 0.15
+        centralcart %>
+
+        <div class="reveal-fade-up" style="--delay: <%= delay %>s;">
+          <% assign is_highlighted = false %>
+          <% assign highlight_effect = nil %>
+          <% assign highlight_key = '|' | append: package.id | append: '|' %>
+          <% if highlight_ids contains highlight_key %>
+            <% for group in config.highlight_groups %>
+              <% if group.packages contains package.id %>
+                <% assign is_highlighted = true %>
+                <% assign highlight_effect = group.effect %>
+              <% endif %>
+            <% endfor %>
+          <% endif %>
+          <% render "components/package-card", package: package, is_highlighted: is_highlighted, highlight_effect: highlight_effect %>
+        </div>
+      <% endfor %>
+    </div>
+    <div data-infinite-sentinel class="flex justify-center py-6"></div>
+  <% elsif has_subs == false %>
+    <div class="flex flex-col items-center justify-center py-16 text-center">
+      <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+        <i data-lucide="package-x" class="w-12 h-12 text-primary"></i>
+      </div>
+      <h3 class="text-xl font-semibold text-foreground mb-2">
+        Nenhum produto encontrado
+      </h3>
+      <p class="text-muted-foreground mb-6 max-w-md">
+        Esta categoria ainda não possui produtos cadastrados. Que tal explorar outras categorias?
+      </p>
+      <a href="/" class="btn-primary glass inline-flex items-center gap-2">
+        <i data-lucide="list" class="w-4 h-4"></i>
+        Retornar às categorias
+      </a>
+    </div>
+  <% endif %>
+
+  <% if has_subs %>
+    <div class="space-y-24 mt-12">
+      <% for sub_category in sub_categories %>
+        <% render "components/category-loader", category: sub_category, infinite: true %>
+      <% endfor %>
+    </div>
+  <% endif %>
+
+  <% if widget.month_goal %>
+    <% render "widgets/month-goal", month_goal: widget.month_goal %>
+  <% endif %>
+</div>

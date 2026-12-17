@@ -1,0 +1,31 @@
+<div class="mt-10 p-6 rounded-xl bg-background backdrop-blur-sm border">
+  <div class="flex items-center gap-2 mb-1">
+    <i data-lucide="target" class="w-5 h-5 text-primary"></i>
+    <h1 class="text-xl font-bold text-white">
+      Meta do mês
+    </h1>
+  </div>
+
+  <p class="text-sm text-white/60 mb-4 flex items-center gap-1">
+    Sua ajuda nos mantém no ar!
+  </p>
+
+  <div class="relative w-full h-3 rounded-full bg-white/10 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/50 to-primary animate-pulse opacity-30"></div>
+    <div class="h-full bg-primary rounded-full relative z-10 transition-all duration-700 ease-out"
+         style="width: <%= month_goal.percent %>%"></div>
+  </div>
+
+  <div class="flex justify-between items-center mt-3 text-xs text-white/70">
+    <span class="flex items-center gap-1">
+      <i data-lucide="coins" class="w-3.5 h-3.5"></i>
+      <% if month_goal.show_amount %>
+        <%= month_goal.goal_display %>
+      <% endif %>
+    </span>
+    <span class="text-white font-medium flex items-center gap-1">
+      <i data-lucide="trending-up" class="w-3.5 h-3.5 text-primary"></i>
+      <%= month_goal.percent %>% completo
+    </span>
+  </div>
+</div>

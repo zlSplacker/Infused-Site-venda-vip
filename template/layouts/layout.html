@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <style>
+    :root {
+      /* Paleta InfusedCraft (mesmas cores do site) */
+      --primary: 49 100% 61%;        /* #ffd83a dourado */
+      --secondary: 270 56% 28%;      /* #3b1f6e roxo */
+
+      --background: 13 8 32;         /* #0d0820 */
+      --foreground: 247 236 255;     /* #f7ecff */
+
+      --border: 59 31 110;           /* #3b1f6e */
+      --card: 30 17 64;              /* #1e1140 */
+
+      --muted: 30 17 64 / 0.7;
+      --muted-foreground: 196 178 230; /* #c4b2e6 */
+
+      --muted-solid: 30, 17, 64;
+
+      --radius: 6px;
+
+      --background-image: url('<%= config.background_image %>');
+    }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0820">
+
+  <meta name="robots" content="<% if robots %><%= robots %><% else %>index, follow<% endif %>" />
+  <% if theme.og_image %>
+  <meta property="twitter:image" content="<%= theme.og_image %>" />
+  <meta property="twitter:card" content="summary_large_image" />
+  <% else %>
+  <meta property="twitter:image" content="<%= store.theme.logo %>" />
+  <meta property="twitter:card" content="summary" />
+  <% endif %>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="<%= store.name %> - <%= page_title %>" />
+  <meta property="og:site_name" content="<%= store.name %>" />
+  <meta property="og:description" content="<%= theme.description %>" />
+  <% if theme.og_image %>
+  <meta property="og:image" content="<%= theme.og_image %>" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <% else %>
+  <meta property="og:image" content="<%= theme.logo %>" />
+  <meta property="og:image:width" content="96" />
+  <meta property="og:image:height" content="96" />
+  <% endif %>
+  <meta name="description" content="<%= theme.description %>" />
+
+  <% assign default_favicon = 'public/36x36.png' | cdn %>
+  <% assign favicon = theme.favicon | default: default_favicon %>
+  <link rel="icon"  href="<%= favicon %>" />
+  
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/keen-slider@latest/keen-slider.min.css" />
+
+  <title>
+    <%= store.name %> - <%= page_title %>
+  </title>
+
+  <% tailwindcss %>
+
+
+</head>
+
+<body class="min-h-screen flex flex-col px-grid">
+  <% unless bare %>
+    <% render "components/navbar" %>
+  <% endunless %>
+  <% render "components/cart-drawer" %>
+
+  <main class="flex-1"><% block %><% endblock %></main>
+
+  <% unless bare %>
+    <% render "components/footer" %>
+  <% endunless %>
+
+  <script>
+    const store = {
+      currency: '<%= store.currency %>',
+    };
+  </script>
+
+  <script>
+    function updateDrawerItems() {
+      const cartDrawer = document.getElementById('cart-drawer');
+      const drawerWrapper = document.getElementById('cart-drawer-wrapper');
+    
+      const cartPackages = Cart.getPackages();
+
+      if (cartPackages.length < 1) {
+        drawerWrapper.innerHTML = `<% render 'components/cart-drawer-empty' %>`;
+      } else {
+        drawerWrapper.innerHTML = cartPackages.map((package) => `<% render 'components/cart-drawer-item' %>`).join('');
+      }
+
+      const pricing = cartDrawer.querySelector("#cart-pricing");
+      if (Cart.getPackages().length < 1) {
+        pricing.style.display = "none";
+      } else {
+        pricing.style.display = "flex";
+        pricing.querySelector("span").innerHTML = CentralCart.formatPrice(Cart.calculateTotal(), store.currency);
+      }
+
+      lucide.createIcons();
+      initCartActionListeners(cartDrawer);
+    }
+  </script>
+
+  <% render 'components/restock-notice-dialog' %>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <script>
+    lucide.createIcons();
+  </script>
+
+  <script src="<%= centralcart_script %>"></script>
+  <link rel="stylesheet" type="text/css" href="<%= centralcart_style %>">
+
+  <script src="/scripts/main.js"></script>
+  <script src="/scripts/cart.js"></script>
+  <script src="/scripts/dialog.js"></script>
+  <script src="/scripts/feedback.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/keen-slider@latest/keen-slider.min.js"></script>
+
+  <% assign scripts_arr = scripts | split: ', ' %>
+  <% if scripts_arr %>
+    <% for src in scripts_arr %>
+      <script src="<%= src %>"></script>
+    <% endfor %>
+  <% endif %>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<% load "widget", type: "top_donators" %>
+
+<% if widget.top_donators %>
+  <section class="container py-16 relative overflow-hidden">
+    <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-cc bg-primary/10 border border-primary/20 mb-6">
+        <i data-lucide="trophy" class="size-4 text-primary"></i>
+        <span class="text-sm font-semibold tracking-wide text-primary">Top 3 compradores</span>
+      </div>
+      
+      <h2 class="text-3xl md:text-4xl font-bold leading-tight mb-1">
+        Nossos maiores compradores
+      </h2>
+      
+      <p class="text-muted-foreground text-base max-w-2xl mx-auto">
+        Nossos campeões de compras estão aqui — confira o ranking mensal!
+      </p>
+    </div>
+
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+        <% for donator in widget.top_donators.data %>
+          <% if forloop.index0 == 0 %>
+            <div class="order-1 md:order-2 relative">
+              <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg z-10">
+                <i data-lucide="crown" class="size-6 text-white"></i>
+              </div>
+              
+              <div class="group rounded-3xl bg-muted backdrop-blur-xl border-2 border-yellow-500/30 hover:border-yellow-500/60 transition-all duration-300 overflow-hidden pt-8">
+                <div class="p-6 text-center">
+                  <div class="relative inline-block mb-4">
+                    <div class="w-24 h-24 rounded-full border-4 border-yellow-500/50 bg-primary/20 flex items-center justify-center">
+                      <i data-lucide="user" class="size-12 text-primary"></i>
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center border-4 border-background shadow-lg">
+                      <span class="text-white font-bold text-lg">1</span>
+                    </div>
+                  </div>
+                  
+                  <h3 class="text-xl font-bold mb-1"><%= donator.username | escape %></h3>
+
+                  <% if widget.top_donators.show_amount %>
+                    <p class="text-yellow-600 dark:text-yellow-400 font-semibold text-lg mb-4 flex gap-2 items-center justify-center">
+                      <i data-lucide="shopping-bag" class="size-4 inline-block"></i>
+                      <%= donator.spent %>
+                    </p>
+                  <% endif %>
+                  
+                  <div class="flex items-center justify-center gap-1">
+                    <i data-lucide="star" class="size-4 fill-yellow-500 text-yellow-500"></i>
+                    <i data-lucide="star" class="size-4 fill-yellow-500 text-yellow-500"></i>
+                    <i data-lucide="star" class="size-4 fill-yellow-500 text-yellow-500"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% elsif forloop.index0 == 1 %>
+            <div class="order-2 md:order-1">
+              <div class="group rounded-3xl bg-muted backdrop-blur-xl border-2 border-gray-400/30 hover:border-gray-400/60 transition-all duration-300 overflow-hidden">
+                <div class="p-6 text-center">
+                  <div class="relative inline-block mb-4">
+                    <div class="w-20 h-20 rounded-full border-4 border-gray-400/50 bg-primary/20 flex items-center justify-center">
+                      <i data-lucide="user" class="size-10 text-primary"></i>
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-gray-300 to-gray-500 flex items-center justify-center border-4 border-background shadow-lg">
+                      <span class="text-white font-bold">2</span>
+                    </div>
+                  </div>
+                  
+                  <h3 class="text-lg font-bold mb-1"><%= donator.username | escape %></h3>
+
+                  <% if widget.top_donators.show_amount %>
+                    <p class="text-muted-foreground font-medium mb-4 flex gap-2 items-center justify-center">
+                      <i data-lucide="shopping-bag" class="size-4 inline-block"></i>
+                      <%= donator.spent %>
+                    </p>
+                  <% endif %>
+                  
+                  <div class="flex items-center justify-center gap-1">
+                    <i data-lucide="star" class="size-4 fill-gray-400 text-gray-400"></i>
+                    <i data-lucide="star" class="size-4 fill-gray-400 text-gray-400"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% elsif forloop.index0 == 2 %>
+            <div class="order-3 md:order-3">
+              <div class="group rounded-3xl bg-muted backdrop-blur-xl border-2 border-orange-400/30 hover:border-orange-400/60 transition-all duration-300 overflow-hidden">
+                <div class="p-6 text-center">
+                  <div class="relative inline-block mb-4">
+                    <div class="w-20 h-20 rounded-full border-4 border-orange-400/50 bg-primary/20 flex items-center justify-center">
+                      <i data-lucide="user" class="size-10 text-primary"></i>
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-orange-300 to-orange-600 flex items-center justify-center border-4 border-background shadow-lg">
+                      <span class="text-white font-bold">3</span>
+                    </div>
+                  </div>
+                  
+                  <h3 class="text-lg font-bold mb-1"><%= donator.username | escape %></h3>
+
+                  <% if widget.top_donators.show_amount %>
+                    <p class="text-muted-foreground font-medium mb-4 flex gap-2 items-center justify-center">
+                      <i data-lucide="shopping-bag" class="size-4 inline-block"></i>
+                      <%= donator.spent %>
+                    </p>
+                  <% endif %>
+                  
+                  <div class="flex items-center justify-center gap-1">
+                    <i data-lucide="star" class="size-4 fill-orange-400 text-orange-400"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% endif %>
+        <% endfor %>
+      </div>
+      <div class="mt-12 text-center">
+        <div class="inline-flex flex-col sm:flex-row items-center w-full justify-between gap-4 p-6 rounded-3xl bg-muted backdrop-blur-sm border">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-primary/10 items-center justify-center hidden sm:flex">
+              <i data-lucide="sparkles" class="size-6 text-primary"></i>
+            </div>
+            <div class="text-center sm:text-left">
+              <p class="font-semibold">Quer aparecer aqui?</p>
+              <p class="text-sm text-muted-foreground">Faça parte dos nossos maiores apoiadores</p>
+            </div>
+          </div>
+          
+          <a href="/#categories" class="inline-flex btn-primary glass">
+            Ver produtos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+<% endif %>

@@ -1,0 +1,111 @@
+<% layout "layouts/layout", page_title: 'Blog' %>
+
+<% if query.id or query.slug %>
+  <% load "posts", limit: 100 %>
+  <% assign found_post = null %>
+  <% for post_item in posts.data %>
+    <% if query.id and post_item.id == query.id %>
+      <% assign found_post = post_item %>
+    <% elsif query.slug and post_item.slug == query.slug %>
+      <% assign found_post = post_item %>
+    <% endif %>
+  <% endfor %>
+  <% assign post = found_post %>
+
+  
+  <% if found_post %>
+    <section class="container py-12 relative overflow-hidden">
+      <header class="mb-8">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
+          <i data-lucide="book-open" class="size-4 text-primary"></i>
+          <span class="text-sm font-semibold text-primary">Post</span>
+        </div>
+        
+        <div class="flex items-start justify-between gap-6 mb-4">
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight flex-1">
+            <%= post.title %>
+          </h1>
+          
+          <div class="text-muted-foreground text-sm space-y-2 text-right flex-shrink-0">
+            <div class="flex items-center gap-2 justify-end">
+              <i data-lucide="calendar" class="size-4 text-primary"></i>
+              <span><%= post.published_at %></span>
+            </div>
+            <% if post.author %>
+              <div class="flex items-center gap-2 justify-end">
+                <i data-lucide="user" class="size-4 text-primary"></i>
+                <span><%= post.author %></span>
+              </div>
+            <% endif %>
+          </div>
+        </div>
+      </header>
+
+      <% if post.image %>
+        <div class="relative overflow-hidden rounded-3xl mb-8">
+          <img 
+            src="<%= post.image %>" 
+            alt="<%= post.title %>"
+            class="w-full h-[400px] md:h-[500px] object-cover"
+            loading="eager"
+          >
+        </div>
+      <% endif %>
+
+      <div class="prose prose-invert prose-lg max-w-none mb-12 text-foreground">
+        <div class="text-muted-foreground leading-relaxed">
+          <%= post.content %>
+        </div>
+      </div>
+
+      <div class="bg-muted backdrop-blur-xl border rounded-3xl p-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="size-12 rounded-full bg-primary flex items-center justify-center hidden sm:flex">
+              <i data-lucide="book-open" class="size-6 text-background"></i>
+            </div>
+            <div class="text-center sm:text-left">
+              <h3 class="text-foreground font-bold text-xl">
+                Veja mais artigos
+              </h3>
+              <p class="text-sm text-muted-foreground">Confira outras publicações do nosso blog</p>
+            </div>
+          </div>
+          <div class="flex-shrink-0">
+            <a class="btn-primary glass" href="/blog">
+              <i data-lucide="arrow-left" class="size-4"></i>
+              Voltar ao blog
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  <% else %>
+    <section class="container py-12 relative overflow-hidden">
+
+      <div class="max-w-2xl mx-auto text-center py-20">
+        <div class="mb-8">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/10 border border-red-500/20 mb-6">
+            <i data-lucide="alert-circle" class="size-4 text-red-500"></i>
+            <span class="text-sm font-semibold text-red-500">Post não encontrado</span>
+          </div>
+          
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+            Post não encontrado
+          </h1>
+          
+          <p class="text-muted-foreground text-lg mb-8 max-w-lg mx-auto">
+            O post que você está procurando não foi encontrado ou não existe.
+          </p>
+          
+          <a href="/blog" class="btn-primary glass w-fit mx-auto">
+            <i data-lucide="arrow-left" class="size-4"></i>
+            Voltar ao blog
+          </a>
+        </div>
+      </div>
+    </section>
+  <% endif %>
+<% else %>
+  <% render "components/posts-blog", blog_page: true %>
+<% endif %>
