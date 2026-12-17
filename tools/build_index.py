@@ -2,15 +2,22 @@
 
 Uso: python3 tools/build_index.py CAMINHO/vip.html
 
-Pega o hero e o <main> da página VIP, mantém o design (estilos inline e SVGs)
-e troca preços e botões fixos por dados dos produtos da CentralCart.
+Pega o hero e o <main> da página VIP, mantém o design e troca preços e botões
+fixos por dados dos produtos da CentralCart. Os SVGs e estilos inline viram
+classes CSS (tools/compact.py), para o arquivo caber no editor da CentralCart:
+os ícones vão para o fim de styles/core.css e os estilos ficam num <style> no
+próprio index.html.
 """
 import re
 import sys
 from pathlib import Path
 
+from compact import compact
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "template" / "pages" / "index.html"
+CORE_CSS = ROOT / "template" / "styles" / "core.css"
+ICONS_MARK = "/* ===== Ícones da página VIP (gerado por tools/build_index.py) ===== */"
 
 # Cargo -> (variável Liquid, texto que precisa aparecer no nome do produto, preço de reserva)
 TIERS = {
@@ -39,7 +46,6 @@ HEADER = """<% layout "layouts/layout", page_title: 'VIP' %>
   <% endif %>
 <% endfor %>
 
-<div class="infused-vip">
 """
 
 FOOTER = """
@@ -61,15 +67,14 @@ FOOTER = """
 
 
 def buy_button(match: re.Match) -> str:
-    style, label = match.group(1), match.group(2)
+    cls, label = match.group(1), match.group(2)
     tier = label.replace("COMPRAR ", "").strip()
     var, _ = TIERS[tier]
-    btn_style = style + " width: 100%; border: 0; cursor: pointer;"
     return (
         f'<% if {var} %>'
-        f'<button type="button" class="buy-btn" onclick="addToCart({{ packageId: <%= {var}.id %>, openDrawer: true }})" style="{btn_style}">{label}</button>'
+        f'<button type="button" class="{cls} buy-btn" onclick="addToCart({{ packageId: <%= {var}.id %>, openDrawer: true }})" style="width: 100%; border: 0; cursor: pointer;">{label}</button>'
         f'<% else %>'
-        f'<a class="buy-btn" href="/search?q={tier.lower()}" style="{style}">{label}</a>'
+        f'<a class="{cls} buy-btn" href="/search?q={tier.lower()}">{label}</a>'
         f'<% endif %>'
     )
 
@@ -81,19 +86,19 @@ def main(src: Path) -> None:
 
     hero = re.search(r"<section style=\"padding: 32px 24px 48px;.*?</section>", html, re.S).group(0)
     main_html = re.search(r"<main .*?</main>", html, re.S).group(0)
-    body = hero + "\n\n" + main_html
+    body, css = compact(hero + "\n\n" + main_html)
 
     # Botões "COMPRAR X" -> carrinho da CentralCart
-    body, n = re.subn(r'<a href="#comprar" style="([^"]*)">(COMPRAR [^<]+)</a>', buy_button, body)
+    body, n = re.subn(r'<a href="#comprar" class="([^"]*)">(COMPRAR [^<]+)</a>', buy_button, body)
     assert n == 3, n
 
     # Preços fixos -> preço do produto (com o valor antigo de reserva)
     for tier, (var, price) in TIERS.items():
-        old = f'color: #f7ecff;">{price}</span>'
+        old = f'">{price}</span>'
         assert body.count(old) == 1, (tier, body.count(old))
         body = body.replace(
             old,
-            f'color: #f7ecff;"><% if {var} %><%= {var}.pricing.price | format_price %><% else %>{price}<% endif %></span>',
+            f'"><% if {var} %><%= {var}.pricing.price | format_price %><% else %>{price}<% endif %></span>',
         )
 
     # Desban: preço e link para a página do produto (que tem a verificação)
@@ -103,15 +108,22 @@ def main(src: Path) -> None:
         old_price,
         "<% if pkg_desban %><%= pkg_desban.pricing.price | format_price %><% else %>R$ 300<% endif %> <span",
     )
-    old_link = '<a href="#" style="'
+    old_link = '<a href="#" class="'
     assert body.count(old_link) == 1
     body = body.replace(
         old_link,
-        '<a href="<% if pkg_desban %>/package/<%= pkg_desban.slug %><% else %>/search?q=desban<% endif %>" style="',
+        '<a href="<% if pkg_desban %>/package/<%= pkg_desban.slug %><% else %>/search?q=desban<% endif %>" class="',
     )
 
-    OUT.write_text(HEADER + body + "\n" + FOOTER, encoding="utf-8")
-    print(f"ok: {OUT} ({OUT.stat().st_size} bytes)")
+    icons_css, styles_css = css
+    OUT.write_text(
+        HEADER + "<style>\n" + styles_css + "</style>\n\n<div class=\"infused-vip\">\n" + body + "\n" + FOOTER,
+        encoding="utf-8",
+    )
+    core = CORE_CSS.read_text(encoding="utf-8").split("\n" + ICONS_MARK)[0].rstrip("\n")
+    CORE_CSS.write_text(core + "\n\n" + ICONS_MARK + "\n" + icons_css, encoding="utf-8")
+    for f in (OUT, CORE_CSS):
+        print(f"ok: {f.relative_to(ROOT)} ({f.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
