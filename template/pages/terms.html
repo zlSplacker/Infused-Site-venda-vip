@@ -1,35 +1,87 @@
-<% layout "layouts/layout", page_title: 'Termos' %>
+<% layout "layouts/layout", page_title: 'Termos de uso' %>
+<% comment %>
+  Termos de uso da loja. Gerado por tools/build_terms.py a partir de source/termos.txt.
+  O marcador do responsável é trocado pelo nome e CPF do dono só no ZIP (tools/make_zip.py).
+<% endcomment %>
+<style>
+.infused-terms { background: #1e1140; border: 3px solid #3b1f6e; border-radius: 8px; padding: 32px; box-shadow: 0 6px 0 #0a0618; color: #c4b2e6; font-size: 15px; line-height: 24px; }
+.infused-terms h2 { margin: 28px 0 10px; font-family: 'Luckiest Guy', 'Arial Black', sans-serif; font-weight: 400; font-size: 22px; line-height: 28px; letter-spacing: 0.02em; color: #ffd83a; text-shadow: 0 3px 0 #1f0838; }
+.infused-terms h2:first-child { margin-top: 0; }
+.infused-terms p { margin: 0 0 10px; }
+.infused-terms p.sub { padding-left: 14px; border-left: 3px solid #3b1f6e; }
+.infused-terms .num { font-weight: 800; color: #f7ecff; }
+.infused-terms strong { color: #f7ecff; font-weight: 800; }
+.infused-terms ul { margin: 0 0 12px; padding-left: 20px; list-style: square; }
+.infused-terms li { margin-bottom: 6px; }
+.infused-terms li::marker { color: #7dd63c; }
+.infused-terms a { color: #e3a6ff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .infused-terms { padding: 20px; } }
+</style>
 
-<section class="py-16 container mx-auto relative overflow-hidden">
-  <div class="mb-12 text-center max-w-2xl mx-auto">
-    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-      <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-      </svg>
-      <span class="text-sm font-semibold tracking-wide text-primary"><%= store.name %></span>
-    </div>
-  
-    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4 bg-gradient-to-r from-white to-white/70 bg-clip-text text-transparent">
-      Termos e Condições
-    </h1>
-    
-    <p class="text-muted-foreground text-base">
-      Leia atentamente nossos termos de serviço para entender como operamos e protegemos você.
-    </p>
+<section style="max-width: 880px; margin: 0 auto; padding: 48px 24px 72px; width: 100%;">
+  <div style="text-align: center; margin-bottom: 28px; display: flex; flex-direction: column; gap: 8px;">
+    <span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #7beff7;">LEIA ANTES DE COMPRAR</span>
+    <h1 style="margin: 0; font-family: 'Luckiest Guy', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(30px, 6vw, 46px); line-height: 1.1; color: #f7ecff; text-shadow: 0 4px 0 #1f0838;">TERMOS DE USO E COMPRA – LOJA INFUSEDCRAFT</h1>
   </div>
-
-  <div class="mx-auto">
-    <div class="bg-background/60 backdrop-blur-xl rounded-2xl border border-primary/10 p-8 shadow-lg shadow-primary/5">
-      <% if terms %>
-        <div class="centralcart-content">
-          <%= terms %>
-        </div>
-      <% else %>
-        <div class="text-sm text-muted-foreground">
-          Os termos e condições ainda não foram definidos para esta loja.
-        </div>
-      <% endif %>
-    </div>
-  </div>
+  <article class="infused-terms">
+<h2>1. QUEM SOMOS E ACEITAÇÃO</h2>
+<p>A loja InfusedCraft vende benefícios digitais para o servidor de Minecraft InfusedCraft, Java e Bedrock. O responsável pela loja é [RESPONSÁVEL], <a href="mailto:contato@infusedcraft.com.br">contato@infusedcraft.com.br</a>.</p>
+<p>A loja funciona na plataforma CentralCart. Os pagamentos são processados pelo intermediador mencionado.</p>
+<p>Ao marcar "Eu aceito os termos e condições" e finalizar a compra, você declara que leu e concorda com estes termos e com as regras do servidor.</p>
+<p>O InfusedCraft não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft nem associado a elas.</p>
+<h2>2. IDADE</h2>
+<p>Para comprar, você precisa ter 18 anos ou mais, ou ter autorização do seu pai, mãe ou responsável legal.</p>
+<p>Ao comprar sendo menor de 18 anos, você declara que tem essa autorização. O responsável responde pela compra feita pelo menor.</p>
+<h2>3. O QUE É VENDIDO</h2>
+<p>A loja vende três VIPs: Elite, Lendário e Supremo. Eles são produtos digitais, usados só dentro do servidor InfusedCraft.</p>
+<ul>
+<li><strong>Duração:</strong> cada VIP vale por 30 dias corridos, contados a partir da ativação.</li>
+<li><strong>Benefícios e kit:</strong> são os descritos na página da loja no momento da compra.</li>
+<li><strong>Renovação:</strong> ativar de novo soma 30 dias ao tempo que falta e entrega o kit outra vez.</li>
+<li><strong>Terreno:</strong> os blocos extras de terreno de cada ativação continuam depois que o VIP vence.</li>
+<li><strong>Conta:</strong> o VIP fica no nick informado na compra. Não pode ser transferido, revendido nem dividido.</li>
+<li><strong>Valor:</strong> itens, cargos e benefícios são virtuais, não têm valor em dinheiro e não podem ser trocados por dinheiro.</li>
+</ul>
+<p>O desban não é vendido na loja. Ele é pedido pelo Discord e avaliado pela staff caso a caso.</p>
+<h2>4. NICK E ENTREGA</h2>
+<p>Você é responsável por digitar o nick exatamente como aparece no jogo. No Bedrock, o nick começa com ponto (exemplo: .Fulano), e espaço vira _.</p>
+<p>O VIP é entregue quando o nick informado entra no servidor. Se você errou o nick, fale com a staff pelo Discord antes de entrar no jogo, com o número do pedido.</p>
+<p>Se o nick digitado for de outro jogador, a entrega pode ir para essa conta. Nesse caso, não garantimos que seja possível desfazer.</p>
+<h2>5. PAGAMENTO E ATIVAÇÃO</h2>
+<p>O preço aparece em reais na página e no checkout. Você paga pelos meios disponíveis no checkout.</p>
+<p>A ativação é automática: com o pagamento aprovado, o cargo, o kit e o terreno são entregues assim que o nick informado entrar no servidor. Não é preciso chamar a staff.</p>
+<p>Se o pagamento foi aprovado e o VIP não chegou em até 24 horas depois de você entrar no servidor, fale com a staff pelo Discord com o número do pedido.</p>
+<h2>6. DESISTÊNCIA, CANCELAMENTO E REEMBOLSO</h2>
+<p>O VIP é um produto digital de entrega imediata ao finalizar a compra.</p>
+<p class="sub"><span class="num">6.1.</span> <strong>Antes da ativação:</strong> se os benefícios ainda não foram entregues, porque o nick ainda não entrou no servidor, você pode desistir da compra em até 7 dias depois do pagamento. Peça pelo Discord ou por e-mail, com o número do pedido, e o valor é devolvido por inteiro.</p>
+<p class="sub"><span class="num">6.2.</span> <strong>Depois da ativação:</strong> o VIP vale pelos 30 dias e não pode ser cancelado nem reembolsado. Isso vale também se você parar de jogar, for punido ou deixar o VIP vencer.</p>
+<p class="sub"><span class="num">6.3.</span> <strong>Falha nossa:</strong> se um problema do servidor ou da loja impedir a entrega de um VIP pago, entregamos o VIP ou devolvemos o valor, à sua escolha.</p>
+<h2>7. CONTESTAÇÃO DE PAGAMENTO (CHARGEBACK)</h2>
+<p>Se tiver algum problema com a compra, fale com a staff antes de contestar o pagamento no banco ou no cartão.</p>
+<p>Contestar uma compra já entregue tira o VIP automaticamente. A conta também pode ficar banida até a situação ser resolvida, como dizem as regras do servidor.</p>
+<p>Para responder a uma contestação, usamos os dados da compra e o registro da entrega no servidor, com data e hora.</p>
+<h2>8. REGRAS DO SERVIDOR E PUNIÇÕES</h2>
+<p>Ter VIP não livra ninguém das regras. Elas valem igual para todos e estão em <a href="https://infusedcraft.com.br/regras.html" target="_blank" rel="noopener">infusedcraft.com.br/regras.html</a>.</p>
+<ul>
+<li>VIP punido fica sem os benefícios enquanto durar a punição. Os dias continuam contando, sem reembolso.</li>
+<li>Ban permanente encerra o VIP, sem reembolso.</li>
+<li>Comprar VIP não tira nenhuma punição.</li>
+<li>Se uma punição for revertida em recurso, o VIP perdido é devolvido, como dizem as regras do servidor.</li>
+</ul>
+<h2>9. DADOS PESSOAIS (LGPD)</h2>
+<p>Na compra, coletamos nome completo, CPF, e-mail e nick. Os dados do cartão ou da conta do Pix ficam com o intermediador de pagamento, e a loja não tem acesso a eles.</p>
+<ul>
+<li><strong>Para quê:</strong> identificar a compra, entregar o VIP, enviar o comprovante, prevenir fraude e contestações e cumprir obrigações legais.</li>
+<li><strong>Com quem:</strong> com a CentralCart, que hospeda a loja, e com o intermediador de pagamento. Com autoridades, só quando a lei exigir.</li>
+<li><strong>Por quanto tempo:</strong> pelo prazo necessário para cumprir obrigações legais e resolver disputas sobre a compra.</li>
+<li><strong>Seus direitos:</strong> você pode pedir acesso, correção ou exclusão dos seus dados, quando a lei permitir, pelo e-mail <a href="mailto:contato@infusedcraft.com.br">contato@infusedcraft.com.br</a></li>
+</ul>
+<h2>10. ATENDIMENTO, ALTERAÇÕES E FORO</h2>
+<ul>
+<li><strong>Atendimento:</strong> pelo Discord (<a href="https://discord.gg/uXsRmfbweR" target="_blank" rel="noopener">discord.gg/uXsRmfbweR</a>) ou pelo e-mail <a href="mailto:contato@infusedcraft.com.br">contato@infusedcraft.com.br</a>.</li>
+<li><strong>Mudanças no servidor:</strong> podemos atualizar o servidor, os mundos e os benefícios dos VIPs. Um VIP já ativado mantém o cargo e os benefícios comprados até o fim dos 30 dias.</li>
+<li><strong>Mudanças nos termos:</strong> estes termos podem mudar. Vale a versão publicada na data da sua compra.</li>
+<li><strong>Foro:</strong> questões sobre a compra são resolvidas no foro do domicílio do consumidor.</li>
+</ul>
+  </article>
 </section>
-

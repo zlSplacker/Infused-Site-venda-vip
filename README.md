@@ -12,6 +12,7 @@ Template da loja CentralCart (https://infusedcraft.centralcart.ai) com o design 
 
 | Arquivo | Mudança |
 | - | - |
+| `pages/terms.html` | Termos de uso da loja (página /terms), gerada de `source/termos.txt`. |
 | `pages/index.html` | Página inicial = página VIP do site (cargos, comparação, como ativar, desban, doação). |
 | `components/navbar.html` | Cabeçalho do site (links para infusedcraft.com.br, Discord), com Entrar e Carrinho da CentralCart. |
 | `components/footer.html` | Rodapé do site. |
@@ -36,7 +37,11 @@ Se o produto não existir, aparece o preço antigo e o botão leva para a busca.
 
 ```bash
 python3 tools/build_index.py source/vip.html   # só se a página VIP mudar
-cd template && zip -qr ../dist/infused-vip-template.zip . -x '.*'
+python3 tools/build_terms.py                   # só se source/termos.txt mudar
+python3 tools/make_zip.py "NOME, CPF: 000.000.000-00"
 ```
+
+O repositório é público: o nome e o CPF do responsável ficam como `[RESPONSÁVEL]` em
+`source/termos.txt` e em `template/pages/terms.html`, e só entram no ZIP, pelo argumento do `make_zip.py`.
 
 Na CentralCart: Configurações → Template → Importar (ou ⋮ → Importar no template).
