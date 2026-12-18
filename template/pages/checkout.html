@@ -166,8 +166,10 @@
               type="text" 
               name="client_document" 
               placeholder="CPF" 
-              class="hidden w-full h-10" 
-              data-required="<% if store.require_document %>true<% else %>false<% endif %>"
+              class="w-full h-10" 
+              inputmode="numeric"
+              maxlength="14"
+              data-required="true"
             />
 
             <div

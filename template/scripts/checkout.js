@@ -1082,6 +1082,13 @@ window.Checkout = Object.assign(window.Checkout || {}, {
         return;
       }
 
+      const cpfInput = checkoutElement.querySelector('input[name="client_document"]');
+      if (cpfInput && !cpfValido(cpfInput.value)) {
+        toast.error('Digite um CPF válido.');
+        cpfInput.focus();
+        return;
+      }
+
       const gateway = Checkout?.getSelectedGateway?.();
       const name = checkoutElement.querySelector('input[name="client_name"]')?.value?.trim();
       const email = checkoutElement.querySelector('input[name="client_email"]')?.value?.trim();
@@ -1333,3 +1340,15 @@ window.Checkout = Object.assign(window.Checkout || {}, {
     });
   }
 })();
+
+// CPF obrigatório no checkout (InfusedCraft): confere os 11 dígitos e os dígitos verificadores.
+function cpfValido(valor) {
+  const d = String(valor || '').replace(/\D/g, '');
+  if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  for (let t = 9; t < 11; t++) {
+    let soma = 0;
+    for (let i = 0; i < t; i++) soma += Number(d[i]) * (t + 1 - i);
+    if (((soma * 10) % 11) % 10 !== Number(d[t])) return false;
+  }
+  return true;
+}
