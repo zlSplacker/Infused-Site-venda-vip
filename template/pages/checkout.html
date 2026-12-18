@@ -419,7 +419,7 @@
   function getCheckoutFieldsRender(list) {
     const container = document.getElementById('checkout_fields');
     return (Array.isArray(list) ? list : [])
-      .map((field) => `<% render 'components/custom-field', placeholder_mode: true %>`)
+      .map((field) => `<% render 'components/custom-field', hint_placeholder: 'Seu nick no jogo' %>`)
       .join('');
   }
 </script>

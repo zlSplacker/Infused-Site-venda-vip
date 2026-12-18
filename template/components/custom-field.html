@@ -6,10 +6,11 @@
   <% unless placeholder_mode %>
   <label
     for="${field.name}"
-    class="text-sm font-medium leading-none flex items-center"
+    class="text-sm font-medium leading-snug block"
   >
     ${field.label || field.description}${field.required ? "<span class='text-red-500 ml-1'>*</span>" : ""}
   </label>
+  ${field.label && field.description && field.label !== field.description ? `<p class="text-xs text-muted-foreground">${field.description}</p>` : ''}
   <% endunless %>
 
   <div class="relative flex items-center w-full">
@@ -35,7 +36,7 @@
            type="${field.type === 'NUMBER' && <% if store.type == 'STANDALONE' %>true<% else %>false<% endif %> ? 'number' : 'text'}"
            ${field.type === 'NUMBER' ? 'inputmode="numeric" pattern="[0-9]*"' : ''}
            id="${field.name}"
-           placeholder="${field.placeholder ? field.placeholder : <% if placeholder_mode %>field.description<% else %>''<% endif %>}"
+           placeholder="${field.placeholder ? field.placeholder : <% if placeholder_mode %>field.description<% elsif hint_placeholder %>'<%= hint_placeholder %>'<% else %>''<% endif %>}"
            class="w-full h-10 data-[state=error]:border-red-500 focus-visible:data-[state=error]:ring-red-500 ${field.type === 'ROBLOX' ? 'pl-8' : ''} <% if store.type != 'STANDALONE' %>${field.type === 'NUMBER' ? 'number-only' : ''}<% endif %>"
            ${typeof field.max === 'number' ? `maxlength="${field.max}"` : ''}
            ${typeof field.min === 'number' ? `minlength="${field.min}"` : ''}
