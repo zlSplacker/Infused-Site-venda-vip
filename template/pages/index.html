@@ -322,17 +322,4 @@
 
 </main>
 
-<% if categories.size > 0 %>
-<section id="loja" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 20px;">
-<div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #7beff7;">TUDO DA LOJA</span><h2 style="margin: 0; font-family: 'Luckiest Guy', 'Arial Black', sans-serif; font-weight: 400; font-size: 40px; line-height: 44px;">CATEGORIAS</h2></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-<% for category in categories %>
-<a class="tier" href="/category/<%= category.slug %>" style="background: #1e1140; border: 3px solid #3b1f6e; border-radius: 8px; padding: 20px; display: flex; align-items: center; gap: 14px; text-decoration: none; box-shadow: 0 6px 0 #0a0618;">
-<% if category.image %><img src="<%= category.image %>" alt="" loading="lazy" style="width: 56px; height: 56px; object-fit: cover; border-radius: 4px; flex: none;"><% endif %>
-<span style="font-family: 'Luckiest Guy', 'Arial Black', sans-serif; font-size: 22px; line-height: 26px; color: #f7ecff;"><%= category.name %></span>
-</a>
-<% endfor %>
-</div>
-</section>
-<% endif %>
 </div>

@@ -12,7 +12,7 @@ Template da loja CentralCart (https://infusedcraft.centralcart.ai) com o design 
 
 | Arquivo | Mudança |
 | - | - |
-| `pages/index.html` | Página inicial = página VIP do site (cargos, comparação, como ativar, desban, doação) + lista de categorias. |
+| `pages/index.html` | Página inicial = página VIP do site (cargos, comparação, como ativar, desban, doação). |
 | `components/navbar.html` | Cabeçalho do site (links para infusedcraft.com.br, Discord), com Entrar e Carrinho da CentralCart. |
 | `components/footer.html` | Rodapé do site. |
 | `layouts/layout.html` | Cores roxo/dourado do site e fontes Luckiest Guy + Nunito em todas as páginas. |
