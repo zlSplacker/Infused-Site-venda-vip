@@ -29,8 +29,9 @@ TIERS = {
 HEADER = """<% layout "layouts/layout", page_title: 'VIP' %>
 <% comment %>
   Página VIP do InfusedCraft. Gerada por tools/build_index.py a partir do vip.html do site.
-  Os produtos são encontrados pelo nome: um produto com "Elite", "Lendário"/"Lendario",
-  "Supremo" ou "Desban" no nome vira o botão de compra do card correspondente.
+  Os produtos são encontrados pelo nome: um produto com "Elite", "Lendário"/"Lendario"
+  ou "Supremo" no nome vira o botão de compra do card correspondente.
+  O desban não é vendido na loja: o card manda para o Discord.
 <% endcomment %>
 <% load "packages", limit: 100 %>
 <% for p in packages.data %>
@@ -41,8 +42,6 @@ HEADER = """<% layout "layouts/layout", page_title: 'VIP' %>
     <% unless pkg_lendario %><% assign pkg_lendario = p %><% endunless %>
   <% elsif n contains 'elite' %>
     <% unless pkg_elite %><% assign pkg_elite = p %><% endunless %>
-  <% elsif n contains 'desban' or n contains 'unban' %>
-    <% unless pkg_desban %><% assign pkg_desban = p %><% endunless %>
   <% endif %>
 <% endfor %>
 
@@ -100,20 +99,6 @@ def main(src: Path) -> None:
             old,
             f'"><% if {var} %><%= {var}.pricing.price | format_price %><% else %>{price}<% endif %></span>',
         )
-
-    # Desban: preço e link para a página do produto (que tem a verificação)
-    old_price = "R$ 300 <span"
-    assert body.count(old_price) == 1
-    body = body.replace(
-        old_price,
-        "<% if pkg_desban %><%= pkg_desban.pricing.price | format_price %><% else %>R$ 300<% endif %> <span",
-    )
-    old_link = '<a href="#" class="'
-    assert body.count(old_link) == 1
-    body = body.replace(
-        old_link,
-        '<a href="<% if pkg_desban %>/package/<%= pkg_desban.slug %><% else %>/search?q=desban<% endif %>" class="',
-    )
 
     icons_css, styles_css = css
     OUT.write_text(

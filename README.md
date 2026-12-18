@@ -27,9 +27,9 @@ A página procura os produtos pelo nome (sem diferenciar maiúsculas):
 | ELITE | `elite` |
 | LENDÁRIO | `lend` (Lendário ou Lendario) |
 | SUPREMO | `supremo` |
-| DESBAN | `desban` ou `unban` |
 
-O preço mostrado vem do produto. O botão "COMPRAR" coloca o produto no carrinho; o desban abre a página do produto.
+O preço mostrado vem do produto. O botão "COMPRAR" coloca o produto no carrinho.
+O desban não é vendido na loja: o card dele leva para o Discord, onde a staff vende à mão.
 Se o produto não existir, aparece o preço antigo e o botão leva para a busca.
 
 ## Gerar o ZIP para importar
