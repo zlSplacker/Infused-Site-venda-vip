@@ -38,25 +38,6 @@
         <a class="nav-link" href="https://infusedcraft.com.br/regras.html" style="color: #c4b2e6; text-decoration: none; font-weight: 800; font-size: 13px; letter-spacing: 0.06em; padding: 0 9px; min-height: 44px; display: inline-flex; align-items: center;">REGRAS</a>
         <a href="/" <% if pathname == '/' %>aria-current="page"<% endif %> style="color: #7beff7; text-decoration: none; font-weight: 800; font-size: 13px; letter-spacing: 0.06em; padding: 0 9px; min-height: 44px; display: inline-flex; align-items: center; <% if pathname == '/' %>box-shadow: inset 0 -3px 0 #7beff7;<% endif %>">VIP</a>
         <a class="nav-link" href="https://infusedcraft.com.br/youtube.html" style="color: #c4b2e6; text-decoration: none; font-weight: 800; font-size: 13px; letter-spacing: 0.06em; padding: 0 9px; min-height: 44px; display: inline-flex; align-items: center;">YOUTUBE</a>
-        <a class="btn-ghost-infused" href="https://discord.gg/uXsRmfbweR" target="_blank" rel="noopener" style="color: #e3a6ff; text-decoration: none; font-weight: 800; font-size: 13px; letter-spacing: 0.06em; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; border: 3px solid #3b1f6e; border-radius: 6px; margin-left: 4px;">DISCORD</a>
-
-        <% if store.auth %>
-          <span style="margin-left: 4px; display: inline-flex;">
-            <% if user %>
-              <% render 'components/profile-dropdown' %>
-            <% else %>
-              <a href="/login" class="btn-ghost-infused" style="color: #e3a6ff; text-decoration: none; font-weight: 800; font-size: 13px; letter-spacing: 0.06em; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; border: 3px solid #3b1f6e; border-radius: 6px;">
-                <i data-lucide="user" class="w-4 h-4"></i>
-                ENTRAR
-              </a>
-            <% endif %>
-          </span>
-        <% endif %>
-
-        <button type="button" onclick="openCart()" class="open-cart buy-btn" style="margin-left: 4px; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; background: #ffd83a; color: #3d2a00; border: 0; border-radius: 6px; font-family: 'Luckiest Guy', 'Arial Black', sans-serif; font-size: 16px; letter-spacing: 0.03em; box-shadow: 0 4px 0 #1f0838; cursor: pointer;">
-          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-          CARRINHO
-        </button>
     </nav>
   </div>
 </header>

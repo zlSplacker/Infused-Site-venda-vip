@@ -157,7 +157,7 @@
 </div>
 </div>
 <div class="x36">
-<% if pkg_elite %><button type="button" class="x37 buy-btn" onclick="addToCart({ packageId: <%= pkg_elite.id %>, openDrawer: true })" style="width: 100%; border: 0; cursor: pointer;">COMPRAR ELITE</button><% else %><a class="x37 buy-btn" href="/search?q=elite">COMPRAR ELITE</a><% endif %>
+<% if pkg_elite %><button type="button" class="x37 buy-btn" onclick="Cart.clear(); addToCart({ packageId: <%= pkg_elite.id %> }); location.href = '/checkout';" style="width: 100%; border: 0; cursor: pointer;">COMPRAR ELITE</button><% else %><a class="x37 buy-btn" href="/search?q=elite">COMPRAR ELITE</a><% endif %>
 <p class="x38">Sem reembolso: depois de ativado, o VIP vale pelos 30 dias e não pode ser cancelado.</p>
 </div>
 </article>
@@ -206,7 +206,7 @@
 </div>
 </div>
 <div class="x36">
-<% if pkg_supremo %><button type="button" class="x43 buy-btn" onclick="addToCart({ packageId: <%= pkg_supremo.id %>, openDrawer: true })" style="width: 100%; border: 0; cursor: pointer;">COMPRAR SUPREMO</button><% else %><a class="x43 buy-btn" href="/search?q=supremo">COMPRAR SUPREMO</a><% endif %>
+<% if pkg_supremo %><button type="button" class="x43 buy-btn" onclick="Cart.clear(); addToCart({ packageId: <%= pkg_supremo.id %> }); location.href = '/checkout';" style="width: 100%; border: 0; cursor: pointer;">COMPRAR SUPREMO</button><% else %><a class="x43 buy-btn" href="/search?q=supremo">COMPRAR SUPREMO</a><% endif %>
 <p class="x38">Sem reembolso: depois de ativado, o VIP vale pelos 30 dias e não pode ser cancelado.</p>
 </div>
 </article>
@@ -255,7 +255,7 @@
 </div>
 </div>
 <div class="x36">
-<% if pkg_lendario %><button type="button" class="x48 buy-btn" onclick="addToCart({ packageId: <%= pkg_lendario.id %>, openDrawer: true })" style="width: 100%; border: 0; cursor: pointer;">COMPRAR LENDÁRIO</button><% else %><a class="x48 buy-btn" href="/search?q=lendário">COMPRAR LENDÁRIO</a><% endif %>
+<% if pkg_lendario %><button type="button" class="x48 buy-btn" onclick="Cart.clear(); addToCart({ packageId: <%= pkg_lendario.id %> }); location.href = '/checkout';" style="width: 100%; border: 0; cursor: pointer;">COMPRAR LENDÁRIO</button><% else %><a class="x48 buy-btn" href="/search?q=lendário">COMPRAR LENDÁRIO</a><% endif %>
 <p class="x38">Sem reembolso: depois de ativado, o VIP vale pelos 30 dias e não pode ser cancelado.</p>
 </div>
 </article>

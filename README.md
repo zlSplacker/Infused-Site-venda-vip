@@ -28,7 +28,7 @@ A página procura os produtos pelo nome (sem diferenciar maiúsculas):
 | LENDÁRIO | `lend` (Lendário ou Lendario) |
 | SUPREMO | `supremo` |
 
-O preço mostrado vem do produto. O botão "COMPRAR" coloca o produto no carrinho.
+O preço mostrado vem do produto. O botão "COMPRAR" esvazia o carrinho, coloca só aquele VIP e leva direto para o checkout.
 O desban não é vendido na loja: o card dele leva para o Discord, onde a staff vende à mão.
 Se o produto não existir, aparece o preço antigo e o botão leva para a busca.
 

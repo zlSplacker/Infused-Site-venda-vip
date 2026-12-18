@@ -71,7 +71,7 @@ def buy_button(match: re.Match) -> str:
     var, _ = TIERS[tier]
     return (
         f'<% if {var} %>'
-        f'<button type="button" class="{cls} buy-btn" onclick="addToCart({{ packageId: <%= {var}.id %>, openDrawer: true }})" style="width: 100%; border: 0; cursor: pointer;">{label}</button>'
+        f'<button type="button" class="{cls} buy-btn" onclick="Cart.clear(); addToCart({{ packageId: <%= {var}.id %> }}); location.href = \'/checkout\';" style="width: 100%; border: 0; cursor: pointer;">{label}</button>'
         f'<% else %>'
         f'<a class="{cls} buy-btn" href="/search?q={tier.lower()}">{label}</a>'
         f'<% endif %>'
@@ -87,7 +87,7 @@ def main(src: Path) -> None:
     main_html = re.search(r"<main .*?</main>", html, re.S).group(0)
     body, css = compact(hero + "\n\n" + main_html)
 
-    # Botões "COMPRAR X" -> carrinho da CentralCart
+    # Botões "COMPRAR X" -> esvazia o carrinho, põe só esse VIP e vai direto para o checkout
     body, n = re.subn(r'<a href="#comprar" class="([^"]*)">(COMPRAR [^<]+)</a>', buy_button, body)
     assert n == 3, n
 
